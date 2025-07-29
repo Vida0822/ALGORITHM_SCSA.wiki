@@ -1,3 +1,4 @@
+```python
 # 1. 재귀 이용한 풀이
 def dfs_recursive(c) :
     v[c] = 1  # 첫 방문시 해야할 일
@@ -63,3 +64,4 @@ for t in range(1, T+1):
 
 
     print(f'#{t}',*ans)
+```
