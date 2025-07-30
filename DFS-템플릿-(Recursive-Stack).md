@@ -1,3 +1,5 @@
+### [리스트형 그래프] 
+
 ```python
 # 1. 재귀 이용한 풀이
 def dfs_recursive(c) :
@@ -65,3 +67,57 @@ for t in range(1, T+1):
 
     print(f'#{t}',*ans)
 ```
+
+### [행렬 그래프] 
+```python
+import sys
+sys.setrecursionlimit(10000)
+
+def dfs(r, c):
+    # 첫방문때 해야할 일 : 방문 표시 & 정답 로직 
+    v[r][c] = 1
+    width[-1] += 1
+
+    # 4방향 반복 처리 : 기준 노드 이동 
+    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)) : 
+        nr, nc = r+dr, c+dc
+        
+        # 조건 : 범위, 미방문, 특정 조건(in 문제)
+        if 0 <= nr < M and 0 <= nc < N and metrix[nr][nc] == 0 and v[nr][nc] == 0:
+                dfs(nr, nc)
+
+# 1. 그래프 만들기 : 1로 표시(0인 부분을 탐색)
+M, N, K = map(int, input().split()) # 행, 열 , 직사각형 개수
+
+metrix = [[0]*N for _ in range(M)]
+for _ in range(K) :
+    c1, r1, c2, r2 = map(int, input().split())
+    for r in range(r1, r2) :
+        for c in range(c1, c2) :
+            metrix[r][c] = 1
+
+# 2. 전체 좌표 탐색 (빈칸찾기)
+v = [[0]*N for _ in range(M)]
+res = 0
+width = []
+for r in range(M) : # 이런 인덱싱 부분 손 코딩 꼭 참고해서 실수 ↓
+    for c in range(N) :
+        if metrix[r][c] == 0 and v[r][c] == 0 :
+            res += 1
+            width.append(0)
+            dfs(r, c)
+
+print(res)
+print(*sorted(width))
+```
+
+
+### 재귀 주의 사항
+Recursive Error : 정해진 재귀 횟수를 초과해서 발생하는 런타임 에러 
+- 백준 등 문제 풀이 시 아래 코드로 횟수 늘리기 (이 때 너무 늘리면 메모리 에러 발생하므로 제출하며 적당한 수 찾기) 
+```python 
+import sys
+sys.setrecursionlimit(10000)
+```
+- 실제 시험에서는 재귀 사용 지양 (+ 필요 시 재귀 횟수 대략 계산 및 로직 점검)
+  
