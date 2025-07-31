@@ -96,6 +96,7 @@ for tc in range(1, T+1) :
 
 ```
 
+<br>
 
 ### 방문 배열 관리 (노드 수가 동적) 
 ```python
