@@ -1,4 +1,4 @@
-### [리스트형 그래프] 
+### 인접 리스트
 
 ```python
 # 1. 재귀 이용한 풀이
@@ -68,7 +68,7 @@ for t in range(1, T+1):
     print(f'#{t}',*ans)
 ```
 
-### [행렬 그래프] 
+### 인접 행렬
 ```python
 import sys
 sys.setrecursionlimit(10000)
