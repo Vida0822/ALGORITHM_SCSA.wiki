@@ -100,9 +100,6 @@ for tc in range(1, T+1) :
 
 ### 방문 배열 관리 (노드 수가 동적) 
 ```python
-"""
-강사님 코드
-"""
 from collections import deque
 
 def bfs(s, e) :
