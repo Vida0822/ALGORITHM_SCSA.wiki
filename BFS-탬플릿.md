@@ -12,14 +12,22 @@ def bfs(s) :
     v[s] = 1
     ans.append(s)
 
+    # [3] q에 데이터 있는동안 반복처리 
     while q :
         c = q.pop(0) # 디버깅 포인트 : pop() 으로 씀 --> 헷갈리면 popleft()
 
-        # 4/ 8 방향, 연결... 반복처리(범위내), 미방문, 조건
+        # 종료 조건
+
+
+        # 4/ 8 방향, 연결된 노드 방문
         for n in adj[c] :
+
+            # 범위 내, 미방문, 조건 맞으면 
             if v[n] == 0 :
                 q.append(n)
                 v[n] = 1 # v[c]+1 : 뻗어간 거리
+
+                # 정답 처리 
                 ans.append(n)
 
     return ans
@@ -44,3 +52,47 @@ for t in range(1, T + 1):
     print(f'#{t}',*bfs(1))
 
 ```
+
+### 인접 행렬 
+```python 
+def bfs(i, j) :
+    # 초기화 (시작지점)
+    v = [[0] * N for _ in range(N)]
+    v[i][j] = 1
+    q = [(i, j)]
+ 
+    while q :
+        i, j = q.pop(0)
+ 
+        for di, dj in ((-1, 0) , (1, 0), (0, -1), (0, 1)) :
+ 
+            ni, nj = i+di, j+dj
+            if not (0 <= ni < N and 0 <= nj < N) :
+                continue
+ 
+            if adj[ni][nj] != 1: # 벽이 아니면
+                if adj[ni][nj] == 3: # 목적지이면
+                    return v[i][j] # 지금까지의 이동 칸 수 반환
+                elif adj[ni][nj] == 0 : # 갈수 있는 통로면(=2가 아니면)
+                    if v[ni][nj] == 0:
+                        v[ni][nj] = v[i][j] + 1 # 지나간 칸 수를 더해야하므로 +1 
+                        q.append((ni, nj))
+    return 1
+ 
+ 
+T = int(input())
+for tc in range(1, T+1) :
+ 
+    # 1. 그래프 만들기
+    N = int(input())
+    adj = [list(map(int, input())) for _ in range(N)]
+ 
+    # 2. 출발점 탐색
+    for i in range(N) :
+        for j in range(N) :
+            if adj[i][j] == 2: # 출발점 발견시
+                print(f'#{tc} {bfs(i, j)-1}') # bfs 호출
+
+```
+
+
