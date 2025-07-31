@@ -52,6 +52,7 @@ for t in range(1, T + 1):
     print(f'#{t}',*bfs(1))
 
 ```
+<br>
 
 ### 인접 행렬 
 ```python 
