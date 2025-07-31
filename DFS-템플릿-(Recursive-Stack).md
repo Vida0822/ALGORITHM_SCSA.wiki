@@ -112,6 +112,7 @@ print(res)
 print(*sorted(width))
 ```
 
+<br> 
 
 ### 재귀 주의 사항
 Recursive Error : 정해진 재귀 횟수를 초과해서 발생하는 런타임 에러 
