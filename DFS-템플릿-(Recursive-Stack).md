@@ -141,18 +141,19 @@ sys.setrecursionlimit(10000)
 ```python 
 def dfs(n, ans):
     if n == N:  # [1] 종료 조건 : n에 관련되고, 반드시 종료되는 조건
-        print(*ans)
+        if sum(ans) == M : # 정답 처리
+            print(*ans)
         return  # 쳐놓고 시작
 
     # [2] 하부 함수 호출(재귀) , 필요한 파라미터 추가하면서
-    for j in range(1, 7):
-        dfs(n+1, ans+[j])
+    for j in range(i, 7):
+        dfs(n+1, j, ans+[j])
 
 #################################################################
 
 T = int(input())
 for tc in range(1, T+1):
-    N = int(input())
+    N, M = map(int, input().split())
 
     print(f'#{tc}')
     dfs(0, [])
