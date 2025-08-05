@@ -140,10 +140,15 @@ sys.setrecursionlimit(10000)
 
 ```python 
 def dfs(n, ans):
+    # [0] 가지 치기는 제일 위에서 
+    # 더 이상 정답을 갱신할 가능성이 없는 경우 중단 
+    if sm > M : # 이거 하려면 sum 값을 재귀 호출할 때마다 넘겨야 함 
+        return 
+
     if n == N:  # [1] 종료 조건 : n에 관련되고, 반드시 종료되는 조건
         if sum(ans) == M : # 정답 처리
             print(*ans)
-        return  # 쳐놓고 시작
+        return  # 종료문 써놓고 시작
 
     # [2] 하부 함수 호출(재귀) , 필요한 파라미터 추가하면서
     for j in range(i, 7):
