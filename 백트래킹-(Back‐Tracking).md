@@ -33,6 +33,8 @@ for tc in range(1, T+1):
     dfs(0, [])
 ```
 
+<br>
+
 
 ### 대표 예제 (N-Queen) 
 
