@@ -83,14 +83,40 @@ for t in range(1, T+1):
 
 ### 조합 
 
+> 핵심 : i (이전 선택)
 
 ```python 
-
+def dfs(m, i ,ans):
+    global cnt
+ 
+    # [0] 종료 조건
+    if m == M:
+        # [0-1] 정답 조건
+        if sum(ans) == K:
+            # [0-2] 정답 처리
+            cnt += 1
+        return
+ 
+    # [1] 재귀 호출
+    for j in range(i+1, N+1):
+        dfs(m+1, j, ans+[lst[j]])
+ 
+T = int(input())
+ 
+for t in range(1, T+1):
+    N, M, K = map(int, input().split())
+    lst = [0]+list(map(int, input().split()))
+ 
+    cnt = 0
+    dfs(0, 0, [])  # 시작 인덱스(none) , ans 배열
+    print(f'#{t} {cnt}')
 ```
 
 <br> 
 
 ### 부분 집합 
+
+> 반복문이 아닌 재귀 2개(선택/선택X) --> 골라야 하는 개수가 정해져있지 않을 때 유리 
 
 ```python
 """
