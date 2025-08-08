@@ -6,6 +6,7 @@
 1. n을 정의 --> 종료 조건 (반드시 종료되도록)  ex) 주사위를 던진 횟수  
 2. tree 설계 : 경우의 수 표현, 구체적인 테스트 케이스가 아닌 일반화 
 3. 핵심 코드 손설계 
+4. N 최대는 16(N^N), 그 이상은 가지치기 필수 (or 다른 알고리즘)
 
 ```python 
 def dfs(n, ans):
@@ -37,8 +38,45 @@ for tc in range(1, T+1):
 
 ### 순열 
 
-```python 
+> 핵심 : v(방문 배열) 
 
+```python 
+def dfs(n, mul): # 레벨, 누적곱, 방문 배열
+    global ANS
+ 
+    # 가지치기** : 확률이 무조건 1 이하이므로 곱할수록 작아짐, 이미 ANS값 보다 작다면 가망 X
+    if mul <= ANS :
+        return
+ 
+    # [0] 종료 조건
+    if n == N:
+        # ANS = max(ANS, mul)
+         # ANS < mul :  
+        if ANS <= mul : 
+            # debug(극단적 edgecase): 모든 작업 확률이 100%이라면, 16명을 특정 조합으로 작업했을 때 100%, 
+            # 그리고 그 이후 어떤 작업자가 와도 100%를 넘지 않는데 작을 때만 검사를 종료하면 결국 모든 직원 조합에 대해 검사하게 됨 --> 16^16 
+            # => 작거나 같을때를 가지치기 조건으로! 
+            ANS = mul 
+        return
+ 
+    # [1] 재귀 호출
+    for j in range(N):
+        if v[j] == 0:
+            v[j] = 1
+            dfs(n+1, mul*per[n][j])
+            v[j] = 0
+ 
+T = int(input())
+for t in range(1, T+1):
+    N = int(input())
+    per = [list(map(lambda x: x/100, map(int, input().split()))) for _ in range(N)]
+    # 암기!! 입력받은 값을 map(lambda~, ) 를 통해 한번에 변환하는 방법 ! (정수 퍼센트 --> 소수 로 변환)
+ 
+    ANS = -1
+    v = [0]*N
+    dfs(0, 1)
+#    print(f'#{t}', "{:f}".format(round(ANS*100, 7)))
+    print(f'#{t} {ANS*100:.6f}') # 암기 : 소수점 포맷팅 출력 -> [값:.출력할자리수f]
 ```
 
 <br> 
