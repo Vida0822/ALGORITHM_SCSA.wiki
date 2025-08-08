@@ -86,7 +86,7 @@ for t in range(1, T+1):
 > 핵심 : i (이전 선택)
 
 ```python 
-def dfs(m, i ,ans):
+def dfs(m, i ,ans): 
     global cnt
  
     # [0] 종료 조건
@@ -98,7 +98,7 @@ def dfs(m, i ,ans):
         return
  
     # [1] 재귀 호출
-    for j in range(i+1, N+1):
+    for j in range(i+1, N+1): ※ 이전 선택과 현재 선택 인덱스 주의
         dfs(m+1, j, ans+[lst[j]])
  
 T = int(input())
