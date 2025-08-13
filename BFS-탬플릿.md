@@ -139,7 +139,48 @@ print(bfs(A, B))
 
 > 우선순위큐'를 활용해 '비용을 반영한 가장 가까운' 노드를 조회
 
+```python
+from heapq import heappush, heappop
 
+def dijkstra(s, e):
+    # [1] 필요한 자료형
+    D = [INF]*(N+1)
+    hq = []
+
+    # [2] 첫 방문
+    D[s] = 0
+    heappush(hq, (0, s))
+
+    # [3] 순회
+    while hq:
+        # [1] 최소 비용노드 선택
+        dist, cur = heappop(hq)
+
+        # 가지치기
+        if dist > D[cur] :  # 이미 cur 노드까지의 거리로 더 좋은 결과가 저장되 있다면 (더 좋은 경로를 이미 검사했다면)
+            continue    # cur 기준으로 D[] 갱신되지 않음 (이미 더 낮은 값으로 갱신ㄴ완료)
+
+        # [2] 인접 노드 갱신
+        for nxt, dist in adj[cur]:
+            if D[nxt] > D[cur]+dist:   # dist: cur->nxt 비용
+                D[nxt] = D[cur]+dist
+                heappush(hq, (D[nxt], nxt)) # nxt가 변하면 또 다시 갱신될 최소값 있을 수 있음 (중복해서 넣어줘야함)
+
+    return D[E]
+
+
+
+INF = int(1e9)
+N = int(input())
+E = int(input())
+
+adj = [[] for _ in range(N+1)]
+for _ in range(E):
+    s, e, w = map(int, input().split())
+    adj[s].append((e,w))
+S, E = map(int, input().split())
+
+```
 
 
 
