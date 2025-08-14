@@ -1,8 +1,6 @@
-### 인접 리스트 (Stack, Recursive) 
+### 스택 활용 (Stack)
 
 ```python
-
-# 1. 스택 이용한 풀이
 def dfs_stack(s) :
     # 1. 필요한 자료형들 최기화, 생성
     v = [0] * (V + 1)  # 요소를 여러개 복제한 1차원 리스트
@@ -33,7 +31,13 @@ def dfs_stack(s) :
                 break  # while문 종료
     return ans
 
-# 2. 재귀 이용한 풀이
+```
+
+<br><br> 
+
+### 인접 리스트 (Recursive) 
+
+```python
 def dfs_recursive(c) :
     v[c] = 1  # 첫 방문시 해야할 일
     ans.append(c) # 정답 처리 
