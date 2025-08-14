@@ -36,13 +36,13 @@ def dfs_stack(s) :
 # 2. 재귀 이용한 풀이
 def dfs_recursive(c) :
     v[c] = 1  # 첫 방문시 해야할 일
-    ans.append(c)
+    ans.append(c) # 정답 처리 
 
     # 4방향/8방향/연결된... 반복처리
     for n in adj[c] :
         # 범위 내, 미방문, 조건에 맞으면(*)
         if v[n] == 0 :
-            dfs_recursive(n)
+            dfs_recursive(n) # 재귀 호출
 
 T = int(input())
 for t in range(1, T+1):
