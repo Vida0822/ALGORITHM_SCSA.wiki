@@ -177,4 +177,70 @@ v3 = [0]*2*N
 ans = 0
 dfs(0)
 print(ans)
+
 ```
+
+<br>
+<br>
+
+#### 2차원 배열 백트래킹 
+```python
+# 입력
+n, k, m = map(int, input().split())
+arr = [list(map(int, input().split())) for _ in range(k)]
+
+# 전처리
+N, M = m, n - 1
+board = [[0] * (M + 2) for _ in range(N + 1)]  # 사다리 유무, 열 양쪽 패딩
+for i, j in arr:
+    board[i][j] = 1
+
+ans = -1
+
+
+# 함수들
+def combi(depth, start):
+    if depth == R:  # 종료조건(R개 선택 완료하면)
+        return is_ans()  # 사다리 타보고 정답이면
+
+    for i in range(start, N * M):  # 1차원으로 펴서
+        r, c = (i // M) + 1, (i % M) + 1  # 1차원 인덱스 2차원으로 바꿔주기
+
+        # 사다리 그려줄 필요 없는 경우들
+        if board[r][c]:  # 이미 사다리 있으면
+            continue  # 패스
+        if board[r][c - 1]:  # 왼쪽에 사다리 있으면
+            continue
+        if board[r][c + 1]:  # 오른쪽에 사다리 있으면
+            continue
+
+        board[r][c] = 1  # 사다리 그려주고
+        if combi(depth + 1, i + 1):  # 다음 사다리 선택하러 가기
+            return 1  # 정답 있으면(종료이면)
+        board[r][c] = 0  # 사다리 지우기
+
+
+def is_ans():  # 사다리 결과 순서대로인지 확인하기
+    for sc in range(1, M + 2):
+        cc = sc  # 현재 사다리 위치
+        for cr in range(1, N + 1):  # n번 내려감
+            if board[cr][cc]:  # 사다리 있으면 ->
+                cc += 1
+            elif board[cr][cc - 1]:  # 왼쪽에 사다리 있으면 <-
+                cc -= 1
+        if sc != cc:  # 시작 컬럼이랑 사다리 이동 후 컬럼이 다르면
+            return 0  # 결과 순서대로 아님!
+    return 1  # 모든 컬럼에서 결과 순서대로임
+
+
+# 로직
+nums = [(100, 100), (100, 100), (100, 100)]  # 인덱스 크게해서 잘못된 접근은 에러 내기ㄴ
+for R in range(4):  # 0, 1, 2, 3개 고르는 경우
+    if combi(0, 0):  # 남은것 중 R개 고르기
+        ans = R  # 정답 구해지면 정답 갱신
+        break  # 종료
+
+# 정답출력
+print(ans)
+```
+
