@@ -199,7 +199,7 @@ ans = -1
 
 
 # 함수들
-def combi(depth, start):
+def dfs(depth, start):
     if depth == R:  # 종료조건(R개 선택 완료하면)
         return is_ans()  # 사다리 타보고 정답이면
 
@@ -236,7 +236,7 @@ def is_ans():  # 사다리 결과 순서대로인지 확인하기
 # 로직
 nums = [(100, 100), (100, 100), (100, 100)]  # 인덱스 크게해서 잘못된 접근은 에러 내기ㄴ
 for R in range(4):  # 0, 1, 2, 3개 고르는 경우
-    if combi(0, 0):  # 남은것 중 R개 고르기
+    if dfs(0, 0):  # 남은것 중 R개 고르기
         ans = R  # 정답 구해지면 정답 갱신
         break  # 종료
 
