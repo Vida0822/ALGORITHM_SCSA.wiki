@@ -382,4 +382,114 @@ else :
 (x, y, k) 조합으로 방문 여부를 따로 관리해야 해.
 """
 
+```
+
+
+### 응용: 출발지를 찾기 위해 목적지로부터 거리 역계산 
+
+```python 
+from collections import deque
+
+# [0]
+N, M = map(int, input().split())
+
+# 격자 정보: 0:빈공간, 1:베이스캠프, 2:이동불가
+arr = [list(map(int, input().split())) for _ in range(N)]
+
+# 편의점 위치
+goals = [tuple(map(lambda x: int(x)-1, input().split())) for _ in range(M)]
+
+# 사람 위치
+humans = []
+
+# 방향 (상, 좌, 우, 하)
+delta = [(-1, 0), (0, -1), (0, 1), (1, 0)]
+
+def oob(i, j):
+    return not (0 <= i < N and 0 <= j < N)
+
+def bfs(start):
+    q = deque()
+    v = [[False]*N for _ in range(N)]
+    dist = [[N*N]*N for _ in range(N)]
+
+    si, sj = start
+    q.append((si, sj))
+    v[si][sj] = True
+    dist[si][sj] = 0
+
+    while q:
+        ci, cj = q.popleft()
+        for di, dj in delta:
+            ni, nj = ci + di, cj + dj
+            if not oob(ni, nj) and not v[ni][nj] and arr[ni][nj] != 2:
+                v[ni][nj] = True
+                dist[ni][nj] = dist[ci][cj] + 1
+                q.append((ni, nj))
+    return dist
+
+def move_human(goal, human):
+    dist = bfs(goal)
+
+    min_dist = N*N
+    min_pos = human  # 기본은 제자리
+
+    for di, dj in delta:
+        ni, nj = human[0] + di, human[1] + dj
+        if not oob(ni, nj) and arr[ni][nj] != 2 and dist[ni][nj] < min_dist:
+            min_dist = dist[ni][nj]
+            min_pos = (ni, nj)
+
+    return min_pos
+
+def move_all_humans():
+    for idx in range(len(humans)):
+        if humans[idx] != goals[idx]:
+            humans[idx] = move_human(goals[idx], humans[idx])
+
+def start_new_human(turn):
+    goal = goals[turn]
+    dist = bfs(goal)
+
+    min_dist = N*N
+    min_pos = (-1, -1)
+
+    for i in range(N):
+        for j in range(N):
+            if arr[i][j] == 1 and dist[i][j] < min_dist:
+                min_dist = dist[i][j]
+                min_pos = (i, j)
+
+    humans.append(min_pos)
+    arr[min_pos[0]][min_pos[1]] = 2  # 베이스캠프는 이후 이동 불가
+
+def check_arrived():
+    for idx in range(len(humans)):
+        if humans[idx] == goals[idx]:
+            i, j = humans[idx]
+            arr[i][j] = 2
+
+def is_end():
+    if len(humans) < M:
+        return False
+    for i in range(M):
+        if humans[i] != goals[i]:
+            return False
+    return True
+
+# MAIN LOOP
+t = 1
+while True:
+    move_all_humans()
+    check_arrived()
+    if t <= M:
+        start_new_human(t-1)
+
+    if is_end():
+        break
+
+    t += 1
+
+print(t)
+
 ``` 
