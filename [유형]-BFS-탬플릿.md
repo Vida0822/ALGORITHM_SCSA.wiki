@@ -198,171 +198,6 @@ for t in range(1, T + 1):
 
 ```
 <br>
-
-### 인접 행렬 
-```python 
-def bfs(i, j) :
-    # 초기화 (시작지점)
-    v = [[0] * N for _ in range(N)]
-    v[i][j] = 1
-    q = [(i, j)]
- 
-    while q :
-        i, j = q.pop(0)
- 
-        for di, dj in ((-1, 0) , (1, 0), (0, -1), (0, 1)) :
- 
-            ni, nj = i+di, j+dj
-            if not (0 <= ni < N and 0 <= nj < N) :
-                continue
- 
-            if adj[ni][nj] != 1: # 벽이 아니면
-                if adj[ni][nj] == 3: # 목적지이면
-                    return v[i][j] # 지금까지의 이동 칸 수 반환
-                elif adj[ni][nj] == 0 : # 갈수 있는 통로면(=2가 아니면)
-                    if v[ni][nj] == 0:
-                        v[ni][nj] = v[i][j] + 1 # 지나간 칸 수를 더해야하므로 +1 
-                        q.append((ni, nj))
-    return 1
- 
- 
-T = int(input())
-for tc in range(1, T+1) :
- 
-    # 1. 그래프 만들기
-    N = int(input())
-    adj = [list(map(int, input())) for _ in range(N)]
- 
-    # 2. 출발점 탐색
-    for i in range(N) :
-        for j in range(N) :
-            if adj[i][j] == 2: # 출발점 발견시
-                print(f'#{tc} {bfs(i, j)-1}') # bfs 호출
-
-```
-
-<br>
-
-### 방문 배열 관리 (노드 수가 동적) 
-```python
-from collections import deque
-
-def bfs(s, e) :
-    q = deque() # 시간 up !
-#    v = [0]*(e+1) -- > 메모리 초과
-#    v = []  # 리스트 방문 표시(동적), 체크 O(N) --> 시간 초과
-    v = set() # set 방문 표시, 체크 O(1)
-
-    # 초기값
-    q.append((s, 1))
-    v.add(s) # set으로 방문 표시
-
-    while q:
-        c, dist = q.popleft()
-        if c == e :
-            return dist
-
-        for n in ((c*2, c*10+1)) :
-            # 범위내 미방문 (조건)
-            if n <= e and n not in v: # visited 확인 : O(N) => set 사용
-                # v[n] = v[c]+1
-                q.append((n, dist+1))
-                v.add(n)
-    else :
-        return -1
-
-A, B = map(int, input().split())
-print(bfs(A, B))
-
-``` 
-
-<br> <br>
-
-### 재방문 가능한 BFS 
-> 특정 조건을 만족하기 위해 동일한 노드를 여러 번 다른 경로로 방문할 수 있기 때문
-
-1. 비용(가중치)이나 상태가 다른 경우
-: 같은 노드라도 경로에 따라 의미가 달라질 수 있음.  <br> 
-ex) 최단 시간, 최소 비용, 상태 변화가 있는 문제 등  <br> 
- 
-2. 최적 해를 찾기 위해 필요한 경우
-: 이미 방문한 노드라도 더 좋은 조건(더 짧은 거리, 더 적은 비용 등)으로 다시 방문할 수 있음.  <br> 
-
-**=> 3차원 v 배열 or set에 좌표 외 +a 정보 같이 저장**
-
-```python
-from collections import deque
-
-def bfs(si, sj):
-    # [0] 필요한 자료형
-    q = deque()
-    v = set()
-    ans = int(1e9)
-
-    # [1] 첫방문
-    q.append((si, sj, K, 0))
-    v.add((si, sj, K))
-
-    # [2] 순회
-    while q:
-        ci, cj, k, cnt = q.popleft()
-
-        # 종료 조건
-        if ci == N-1 and cj == M-1:
-            ans = min(ans, cnt)
-
-        # 인접 조회
-        if k > 0:
-            for di, dj in ((-1, -2), (-2, -1), (-1, 2), (-2, 1),
-                           (1, -2), (2, -1), (1, 2), (2, 1)) :
-                ni, nj = ci+di, cj+dj
-
-                # 범위
-                if not (0 <= ni < N and 0 <= nj < M):
-                    continue
-
-                if arr[ni][nj] == 1:
-                    continue
-
-                # 미방문, 조건
-                if (ni, nj, k-1) not in v:
-                    v.add((ni, nj, k-1))
-                    q.append((ni, nj, k-1, cnt+1))
-
-        for di, dj in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-            ni, nj = ci+di, cj+dj
-
-            # 범위
-            if not (0 <= ni < N and 0 <= nj < M):
-                continue
-
-            if arr[ni][nj] == 1:
-                continue
-
-            # 미방문, 조건
-            if (ni, nj, k) not in v:
-                v.add((ni, nj, k))
-                q.append((ni, nj, k, cnt+1))
-
-    # for vv in v :
-    #     print(*vv)
-    return ans if ans != int(1e9) else -1
-
-
-### MAIN
-K = int(input())
-M, N = map(int, input().split())
-arr = [list(map(int, input().split())) for _ in range(N)]
-
-
-ANS = bfs(0, 0)
-if arr[N-1][M-1] == 1 :
-    print(-1)
-else :
-    print(ANS)
-
-
-"""
 ✅ 왜 BFS에서 재방문이 필요한가?
 
 **같은 위치 (x, y)**라도 **말처럼 이동한 횟수(k)**가 다르면
@@ -381,11 +216,12 @@ else :
 (x, y)만 방문 체크하면 안 되고
 (x, y, k) 조합으로 방문 여부를 따로 관리해야 해.
 """
-
 ```
 
+<br>
 
-### 응용: 출발지를 찾기 위해 목적지로부터 거리 역계산 
+### 응용: 출발지에서 목적지가 아닌 목적지에서 출발지를 역계산 
+> 출발지 후보가 여러개인 경우 사용 가능  
 
 ```python 
 from collections import deque
@@ -492,4 +328,59 @@ while True:
 
 print(t)
 
+``` 
+
+<br> 
+
+### 경로를 저장하는 BFS 
+>  3차원 방문 배열 활용  
+> : 방문 배열에 이전 좌표를 저장함으로써 최단 경로를 역추적하여 경로 정보 자체를 저장하거나 로직 처리 가능 
+
+```python
+def bfs(si, sj, ei, ej):
+    '''
+    v 배열에 이전 경로를 저장하는 bfs!!!
+    :param si, sj: 시작 좌표
+    :param ei, ej: 종료 좌표
+    :return:
+    '''
+    # [0]
+    q = deque()
+    v = [
+        [[] for _ in range(M)]
+        for _ in range(N)
+    ]
+
+    # [1]
+    q.append((si, sj))
+    v[si][sj] = (si, sj) # v 좌표에 이전 경로를 저장!!!!!
+
+    # [2]
+    while q:
+        ci, cj = q.popleft()
+
+        # 종료 조건 (꼭 ci, cj로 뽑고나서)
+        if (ci, cj) == (ei, ej) :
+            # 정답 처리
+            arr[ei][ej] = val
+
+            while True:
+                # bi, bj = v[ci][cj]
+                ci, cj = v[ci][cj] # ***** 직전 좌표 참조 -> 직전 좌표 참조해가면서 이전 경로 되짚어감 *****
+                if (ci, cj) == (si, sj): # 시작(공격자)까지 되짚어왔으면
+                    return True
+                arr[ci][cj] = max(val, arr[ci][cj])
+                # ci, cj = bi, bj
+
+        for di, dj in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+            ni, nj = (ci+di)%N, (cj+dj)%M # 반대편으로 연결
+
+            # 미 방문시: len을 통해 경로 저장되어있는지 확인
+            if len(v[ni][nj]) == 0 :
+                # 조건 충족
+                if arr[ni][nj] > 0:
+                    q.append((ni, nj))
+                    v[ni][nj] = (ci, cj)
+                    # ****다음 좌표 v 배열에 내 현재 좌표 저장 => 돌아갈 때 타고타고 갈 수 있게!
+        return False
 ``` 
